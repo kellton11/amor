@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Amor - Nossos Momentos Especiais</title>
+    <meta name="description" content="Um site dedicado ao nosso amor e aos nossos momentos mais especiais">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#ff6b81",
+                        secondary: "#ff8d8d",
+                        dark: "#333333",
+                        light: "#fff5f5",
+                        gold: "#ffd700"
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'script': ['Dancing Script', 'cursive'],
+                        'sans': ['Montserrat', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'twinkle': 'twinkle 2s ease-in-out infinite',
+                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        twinkle: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0.5 }
+                        },
+                        heartbeat: {
+                            '0%': { transform: 'scale(1)' },
+                            '25%': { transform: 'scale(1.1)' },
+                            '50%': { transform: 'scale(1)' },
+                            '75%': { transform: 'scale(1.1)' },
+                            '100%': { transform: 'scale(1)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .love-letter {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%);
+            border-left: 4px solid #ff6b81;
+        }
+
+        .floating-hearts span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 107, 129, 0.7);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+        }
+
+        .floating-hearts span:nth-child(1) {
+            left: 25%;
+            width: 15px;
+            height: 15px;
+            animation-delay: 0s;
+        }
+
+        .floating-hearts span:nth-child(2) {
+            left: 10%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 2s;
+            animation-duration: 12s;
+        }
+
+        .floating-hearts span:nth-child(3) {
+            left: 70%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 4s;
+        }
+
+        .floating-hearts span:nth-child(4) {
+            left: 40%;
+            width: 25px;
+            height: 25px;
+            animation-delay: 0s;
+            animation-duration: 18s;
+        }
+
+        .floating-hearts span:nth-child(5) {
+            left: 65%;
+            width: 15px;
+            height: 15px;
+            animation-delay: 0s;
+        }
+
+        .floating-hearts span:nth-child(6) {
+            left: 75%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 3s;
+        }
+
+        .floating-hearts span:nth-child(7) {
+            left: 35%;
+            width: 30px;
+            height: 30px;
+            animation-delay: 7s;
+        }
+
+        .floating-hearts span:nth-child(8) {
+            left: 50%;
+            width: 25px;
+            height: 25px;
+            animation-delay: 15s;
+            animation-duration: 45s;
+        }
+
+        .floating-hearts span:nth-child(9) {
+            left: 20%;
+            width: 15px;
+            height: 15px;
+            animation-delay: 2s;
+            animation-duration: 35s;
+        }
+
+        .floating-hearts span:nth-child(10) {
+            left: 85%;
+            width: 30px;
+            height: 30px;
+            animation-delay: 0s;
+            animation-duration: 11s;
+        }
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 50% 20% 50% 30%;
+            }
+
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 30% 50% 20% 50%;
+            }
+        }
+
+        .memory-scroll {
+            scroll-behavior: smooth;
+        }
+
+        .memory-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .memory-scroll::-webkit-scrollbar-track {
+            background: #ffe6e6;
+            border-radius: 10px;
+        }
+
+        .memory-scroll::-webkit-scrollbar-thumb {
+            background: #ff6b81;
+            border-radius: 10px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 40px 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transform: rotate(2deg);
+            transition: all 0.3s ease;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(-2deg);
+        }
+
+        .polaroid:nth-child(even):hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .love-journey {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .journey-step {
+            position: relative;
+            margin-bottom: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .journey-step:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .journey-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .journey-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b81, #ff8d8d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(255, 107, 129, 0.3);
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .journey-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin: 0 30px;
+            max-width: 500px;
+            position: relative;
+            border-left: 4px solid #ff6b81;
+        }
+
+        .journey-step:nth-child(even) .journey-content {
+            border-left: none;
+            border-right: 4px solid #ff6b81;
+        }
+
+        .journey-content::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            transform: rotate(45deg);
+            top: 50%;
+            margin-top: -10px;
+        }
+
+        .journey-step:nth-child(odd) .journey-content::before {
+            left: -10px;
+            border-left: 4px solid #ff6b81;
+            border-bottom: 4px solid #ff6b81;
+        }
+
+        .journey-step:nth-child(even) .journey-content::before {
+            right: -10px;
+            border-right: 4px solid #ff6b81;
+            border-top: 4px solid #ff6b81;
+        }
+
+        /* Estilos da Galeria */
+        .photo-box {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+        }
+
+        .photo-box:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .photo-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-box:hover::before {
+            opacity: 1;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            color: white;
+            transition: bottom 0.3s ease;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+
+        .photo-box:hover .photo-caption {
+            bottom: 0;
+        }
+
+        .video-box {
+            position: relative;
+        }
+
+        .video-box::after {
+            content: '▶';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: white;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .video-box:hover::after {
+            transform: translate(-50%, -50%) scale(1.2);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .journey-step {
+                flex-direction: column !important;
+            }
+
+            .journey-content {
+                margin: 20px 0;
+                text-align: center;
+            }
+
+            .journey-content::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-light font-sans text-dark">
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Header -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+        <img src="fotos/WhatsApp Image 2025-11-19 at 18.38.22.jpeg" alt="Nosso amor"
+            class="absolute w-full h-full object-cover object-center" id="main-couple-photo"
+            onerror="this.src='https://picsum.photos/1920/1080?random=1'" />
+        <div class="relative z-20 text-center px-4">
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-white mb-6 animate-float">Nosso Amor</h1>
+            <p class="text-xl md:text-2xl text-white mb-8 max-w-2xl mx-auto">"O amor não se vê com os olhos, mas com o
+                coração."</p>
+            <div class="heartbeat text-4xl text-primary cursor-pointer" onclick="celebrate()">❤️</div>
+            <button
+                class="mt-8 bg-primary/80 hover:bg-primary text-white font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105"
+                onclick="scrollToSection('moments')">
+                Nossos Momentos <i class="fas fa-arrow-down ml-2"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- Nossos Momentos Especiais Section -->
+        <section id="moments" class="py-16 px-4 bg-primary/5">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-serif font-bold text-center mb-12">Nossos Momentos Especiais</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Box 1: Quando começamos a gostar um do outro -->
+                    <div class="moment-card bg-white rounded-xl shadow-lg overflow-hidden p-6 text-center relative">
+                        <div class="heartbeat text-4xl text-primary absolute top-4 right-4">💖</div>
+                        <h3 class="text-2xl font-script text-primary mb-4">Quando tudo começou</h3>
+                        <p class="mb-4">23 de Agosto de 2025</p>
+                        <div class="text-5xl font-bold text-secondary mb-2" id="days-together">0</div>
+                        <p class="text-sm">dias juntos</p>
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <p class="text-gray-600 italic">"O dia em que nossos corações se encontraram"</p>
+                        </div>
+                    </div>
+
+                    <!-- Box 2: Primeiro selinho -->
+                    <div class="moment-card bg-white rounded-xl shadow-lg overflow-hidden p-6 text-center relative">
+                        <div class="heartbeat text-4xl text-primary absolute top-4 right-4">💋</div>
+                        <h3 class="text-2xl font-script text-primary mb-4">Primeiro Selinho</h3>
+                        <p class="mb-4">19 de Setembro de 2025</p>
+                        <div class="text-5xl font-bold text-secondary mb-2" id="days-first-kiss">0</div>
+                        <p class="text-sm">dias desde nosso primeiro selinho</p>
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <p class="text-gray-600 italic">"Um momento mágico que nunca esqueceremos"</p>
+                        </div>
+                    </div>
+
+                    <!-- Box 3: Primeiro "Eu te amo" -->
+                    <div class="moment-card bg-white rounded-xl shadow-lg overflow-hidden p-6 text-center relative">
+                        <div class="heartbeat text-4xl text-primary absolute top-4 right-4">💌</div>
+                        <h3 class="text-2xl font-script text-primary mb-4">Primeiro "Eu te amo"</h3>
+                        <p class="mb-2 text-sm">você disse em 07 de Outubro de 2025</p>
+                        <p class="mb-2 text-sm">Eu disse em 02 de Outubro de 2025</p>
+                        <div class="text-5xl font-bold text-secondary mb-2" id="days-i-love-you">0</div>
+                        <p class="text-sm">dias desde nosso primeiro "eu te amo"</p>
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <p class="text-gray-600 italic">"Três palavras que mudaram tudo"</p>
+                        </div>
+                    </div>
+
+                    <!-- Box 4: Primeiro beijo -->
+                    <div class="moment-card bg-white rounded-xl shadow-lg overflow-hidden p-6 text-center relative">
+                        <div class="heartbeat text-4xl text-primary absolute top-4 right-4">💘</div>
+                        <h3 class="text-2xl font-script text-primary mb-4">Primeiro Beijo</h3>
+                        <p class="mb-4">10 de Novembro de 2025</p>
+                        <div class="text-5xl font-bold text-secondary mb-2" id="days-first-kiss-real">0</div>
+                        <p class="text-sm">dias desde nosso primeiro beijo</p>
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <p class="text-gray-600 italic">"O beijo que selou nosso amor para sempre"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 text-center">
+                    <div class="inline-block p-6 bg-primary/10 rounded-xl">
+                        <h2 class="text-3xl font-script text-primary mb-4">Nosso Amor em Números</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div>
+                                <div class="text-4xl font-bold text-secondary" id="total-hours">0</div>
+                                <p class="text-sm">horas de amor</p>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-bold text-secondary" id="total-minutes">0</div>
+                                <p class="text-sm">minutos de carinho</p>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-bold text-secondary" id="total-seconds">0</div>
+                                <p class="text-sm">segundos de felicidade</p>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-bold text-secondary" id="total-heartbeats">0</div>
+                                <p class="text-sm">batidas do coração</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nossa Jornada de Amor -->
+        <section id="journey" class="py-16 px-4 bg-white">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-serif font-bold text-center mb-4">Nossa Jornada de Amor</h2>
+                <p class="text-xl text-center text-gray-600 mb-12 max-w-2xl mx-auto">Uma história escrita a cada dia com
+                    sorrisos, carinhos e momentos inesquecíveis</p>
+
+                <div class="love-journey">
+                    <!-- Step 1 -->
+                    <div class="journey-step">
+                        <div class="journey-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="journey-content">
+                            <h3 class="text-2xl font-script text-primary mb-3">O Primeiro Encontro</h3>
+                            <p class="text-gray-700 mb-4">Quando sentamos juntos naquele primeiro mapiamento eu era muito timido... Mas sempre achei vc linda e sentia que nossa amizade era diferente .</p>
+                            <div class="flex items-center text-sm text-primary">
+                                <i class="fas fa-calendar mr-2"></i>
+                                <span>Um dia que mudou nossas vidas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="journey-step">
+                        <div class="journey-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="journey-content">
+                            <h3 class="text-2xl font-script text-primary mb-3">O Dia da Declaração</h3>
+                            <p class="text-gray-700 mb-4">Naquele dia eu estava muito nervoso,apesar de ter sido por mensagem eu estava com medo,medo de você não sentir o mesmo, por isso fiz você falar primeiro. </p>
+                            <div class="flex items-center text-sm text-primary">
+                                <i class="fas fa-compass mr-2"></i>
+                                <span> Lembro como se fosse hoje</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="journey-step">
+                        <div class="journey-icon">
+                            <i class="fas fa-kiss-wink-heart"></i>
+                        </div>
+                        <div class="journey-content">
+                            <h3 class="text-2xl font-script text-primary mb-3">O Primeiro Selinho</h3>
+                            <p class="text-gray-700 mb-4">Foi um momento muito especial para nós, eu queria muito e você tambem, mas naquele dia eu não ia roubar um selinho de você com medo de envadir seu espaço... Mas quando você tomou a atitude eu fiquei muito feliz.  </p>
+                            <div class="flex items-center text-sm text-primary">
+                                <i class="fas fa-magic mr-2"></i>
+                                <span>Um momento mágico</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="journey-step">
+                        <div class="journey-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <div class="journey-content">
+                            <h3 class="text-2xl font-script text-primary mb-3">Nossa Primeira Aventura</h3>
+                            <p class="text-gray-700 mb-4">Aquele dia em Fortaleza você estava radiante como sempre, não conseguimos aproveitar muito, mas sempre vou lembrar daquele dia, pois foi um momento muito bom. </p>
+                            <div class="flex items-center text-sm text-primary">
+                                <i class="fas fa-map-marker-alt mr-2"></i>
+                                <span>Memórias para a vida toda</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="journey-step">
+                        <div class="journey-icon">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <div class="journey-content">
+                            <h3 class="text-2xl font-script text-primary mb-3">O Amor que Cresce</h3>
+                            <p class="text-gray-700 mb-4">E aqui estamos, com um amor que só cresce a cada dia. Cada
+                                desafio superado, cada sonho compartilhado, cada "eu te amo" sussurrado nos fez mais
+                                fortes e mais unidos.</p>
+                            <div class="flex items-center text-sm text-primary">
+                                <i class=""></i>
+                                <span>💞 Irei lhe amar para sempre.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Galeria de Fotos -->
+        <section class="mt-16">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-serif font-bold text-center mb-12">Nossa Galeria de Amor</h2>
+                <p class="text-xl text-center text-gray-600 mb-12 max-w-2xl mx-auto">"Um momento contigo vale mais que
+                    mil fotografias, mas vamos lembrar de nossos momentos nesse ano!"</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                    <!-- Box 1 - Foto 1 -->
+                    <div class="polaroid text-center">
+                        <img src="galeria/WhatsApp Image 2025-11-20 at 12.07.07 (1).jpeg" alt="Nosso primeiro encontro"
+                            class="w-full h-64 object-cover">
+                        <p class="mt-4 font-script text-xl text-primary">💖 Momento Especial</p>
+                        <p class="text-sm text-gray-500"></p>
+                    </div>
+
+                    <!-- Box 2 - Foto 2 -->
+                    <div class="polaroid text-center">
+                        <img src="galeria/WhatsApp Image 2025-11-20 at 12.07.07.jpeg" alt="Primeiro selinho"
+                            class="w-full h-64 object-cover">
+                        <p class="mt-4 font-script text-xl text-primary">🌅  Primeira viagem</p>
+                        <p class="text-sm text-gray-500"></p>
+                    </div>
+
+                    <!-- Box 3 - Foto 3 -->
+                    <div class="polaroid text-center">
+                        <img src="galeria/WhatsApp Image 2025-11-20 at 13.05.31.jpeg" alt="Dia do eu te amo"
+                            class="w-full h-64 object-cover">
+                        <p class="mt-4 font-script text-xl text-primary">💌 Eu Te Amo</p>
+                        <p class="text-sm text-gray-500"></p>
+                    </div>
+
+                    <!-- Box 4 - Foto 4 -->
+                    <div class="polaroid text-center">
+                        <img src="galeria/WhatsApp Image 2025-11-20 at 12.07.12 (1).jpeg" alt="Primeiro beijo"
+                            class="w-full h-64 object-cover">
+                        <p class="mt-4 font-script text-xl text-primary">💘 nossos soriisos</p>
+                        <p class="text-sm text-gray-500"></p>
+                    </div>
+
+                    <!-- Box 5 - Foto 5 -->
+                    <div class="polaroid text-center">
+                        <img src="galeria/WhatsApp Image 2025-11-20 at 12.07.12 (2).jpeg" alt="Nosso passeio favorito"
+                            class="w-full h-64 object-cover">
+                        <p class="mt-4 font-script text-xl text-primary">💋 Minha Gatinha </p>
+                        <p class="text-sm text-gray-500"></p>
+                    </div>
+
+                    <!-- Box 6 - Vídeo -->
+                    <div class="polaroid text-center">
+                        <div class="relative w-full h-64 overflow-hidden rounded-lg">
+                            <video src="galeria/WhatsApp Video 2025-11-20 at 12.07.12.mp4"
+                                class="w-full h-full object-cover" controls muted preload="metadata"
+                                poster="galeria/WhatsApp Video 2025-11-20 at 12.07.12.mp4">
+                                <!-- Fallback caso o vídeo não carregue -->
+                                <img src="galeria/WhatsApp Video 2025-11-20 at 12.07.12.mp4" alt="Nosso vídeo especial"
+                                    class="w-full h-full object-cover">
+                                Seu navegador não suporta vídeos.
+                            </video>
+                        </div>
+                        <p class="mt-4 font-script text-xl text-primary">🎬 Nosso Vídeo</p>
+                        <p class="text-sm text-gray-500">Dia Especial</p>
+                    </div>
+
+                    <!-- Box 7 - Foto 6 -->
+                    <div class="polaroid text-center">
+                        <img src="galeria/WhatsApp Image 2025-11-20 at 12.07.13 (1).jpeg" alt="Aniversário especial"
+                            class="w-full h-64 object-cover">
+                        <p class="mt-4 font-script text-xl text-primary"> 😍 foto Linda </p>
+                        <p class="text-sm text-gray-500">foi montagem 😭</p>
+                    </div>
+
+                    <!-- Box 8 - Foto 7 -->
+                    <div class="polaroid text-center">
+                        <img src="galeria/WhatsApp Image 2025-11-20 at 12.07.12.jpeg" alt="Viagem dos sonhos"
+                            class="w-full h-64 object-cover">
+                        <p class="mt-4 font-script text-xl text-primary">🫶 Você é Incrivel</p>
+                        <p class="text-sm text-gray-500"></p>
+                    </div>
+
+                    <!-- Box 9 - Foto 8 -->
+                    <div class="polaroid text-center">
+                        <img src="galeria/WhatsApp Image 2025-11-20 at 12.07.13.jpeg" alt="Momento aleatório feliz"
+                            class="w-full h-64 object-cover">
+                        <p class="mt-4 font-script text-xl text-primary">✨ Momento Mágico</p>
+                        <p class="text-sm text-gray-500">Quando você menos espera</p>
+                    </div>
+                </div>
+
+                <!-- Seção das suas fotos pessoais -->
+                <div class="mt-16">
+                    <h2 class="text-3xl font-serif font-bold text-center mb-12"></h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                        <div class="polaroid text-center">
+                            <img src="fotos/WhatsApp Image 2025-11-19 at 18.38.24.jpeg" alt="Memória 1"
+                                class="w-full h-64 object-cover">
+                            <p class="mt-4 font-script text-xl text-primary">📸 Nossa Primeira Foto</p>
+                            <p class="text-sm text-gray-500">Memória eterna</p>
+                        </div>
+                        <div class="polaroid text-center">
+                            <div class="relative w-full h-64 overflow-hidden rounded-lg">
+                                <video src="fotos/WhatsApp Video 2025-11-20 at 11.35.23.mp4"
+                                    class="w-full h-full object-cover" controls muted preload="metadata">
+                                    <!-- Fallback caso o vídeo não carregue -->
+                                    <img src="fotos/fallback-image.jpg" alt="Memória 2"
+                                        class="w-full h-full object-cover">
+                                    Seu navegador não suporta vídeos.
+                                </video>
+                            </div>
+                            <p class="mt-4 font-script text-xl text-primary">🎵 Você é Minha Garota</p>
+                            <p class="text-sm text-gray-500">Nosso momento</p>
+                        </div>
+                        <div class="polaroid text-center">
+                            <img src="fotos/WhatsApp Image 2025-11-20 at 11.35.23.jpeg" alt="Memória 3"
+                                class="w-full h-64 object-cover">
+                            <p class="mt-4 font-script text-xl text-primary">🌍 Primeira Viagem</p>
+                            <p class="text-sm text-gray-500">Aventuras juntos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Love Letters Section -->
+        <section class="py-16 px-4 bg-primary/10">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-3xl font-serif font-bold text-center mb-12">Minhas Declarações</h2>
+
+                <div class="space-y-8">
+                    <div class="love-letter p-6 rounded-lg shadow-md relative">
+                        <div
+                            class="absolute -top-3 -left-3 w-6 h-6 bg-primary rounded-full flex items-center justify-center text-white">
+                            <i class="fas fa-heart text-xs"></i>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary text-2xl mr-4">
+                                ❤️</div>
+                            <h3 class="text-xl font-serif font-bold">Para você, meu amor</h3>
+                        </div>
+                        <p class="text-gray-700">Desde o momento em que te conheci, meu coração soube que havia
+                            encontrado algo especial. Cada dia ao seu lado é um presente que eu guardo com carinho.</p>
+                        <div class="mt-4 text-right">
+                            <button class="text-primary hover:text-secondary text-sm" onclick="showFullLetter(0)">Ler
+                                mais...</button>
+                        </div>
+                    </div>
+
+                    <div class="love-letter p-6 rounded-lg shadow-md relative">
+                        <div
+                            class="absolute -top-3 -left-3 w-6 h-6 bg-primary rounded-full flex items-center justify-center text-white">
+                            <i class="fas fa-heart text-xs"></i>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary text-2xl mr-4">
+                                💌</div>
+                            <h3 class="text-xl font-serif font-bold">O que sinto por você</h3>
+                        </div>
+                        <p class="text-gray-700">Seu sorriso ilumina meus dias, sua voz acalma minha alma e seu amor
+                            preenche cada espaço do meu coração. Não consigo imaginar minha vida sem você.</p>
+                        <div class="mt-4 text-right">
+                            <button class="text-primary hover:text-secondary text-sm" onclick="showFullLetter(1)">Ler
+                                mais...</button>
+                        </div>
+                    </div>
+
+                    <div class="love-letter p-6 rounded-lg shadow-md relative">
+                        <div
+                            class="absolute -top-3 -left-3 w-6 h-6 bg-primary rounded-full flex items-center justify-center text-white">
+                            <i class="fas fa-heart text-xs"></i>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary text-2xl mr-4">
+                                🌹</div>
+                            <h3 class="text-xl font-serif font-bold">Promessa</h3>
+                        </div>
+                        <p class="text-gray-700">Prometo estar ao seu lado nos bons e maus momentos, celebrar cada
+                            vitória, superar cada desafio e amar você mais a cada dia que passar.</p>
+                        <div class="mt-4 text-right">
+                            <button class="text-primary hover:text-secondary text-sm" onclick="showFullLetter(2)">Ler
+                                mais...</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Music Player Section -->
+        <section class="py-16 px-4 bg-light">
+            <div class="container mx-auto max-w-2xl">
+                <h2 class="text-3xl font-serif font-bold text-center mb-8">Nossa Música</h2>
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6 bg-primary text-white">
+                        <h3 class="text-xl font-bold mb-2">Nosso Som</h3>
+                        <p class="opacity-90">música especial que representa nosso amor</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-center mb-6">
+                            <div
+                                class="w-32 h-32 rounded-full bg-gray-100 flex items-center justify-center text-primary text-4xl animate-pulse">
+                                <i class="fas fa-music"></i>
+                            </div>
+                        </div>
+                        <div class="text-center mb-6">
+                            <h4 class="text-xl font-bold mb-1" id="song-title">Perfect</h4>
+                            <p class="text-gray-600" id="song-artist">Ed Sheeran</p>
+                        </div>
+
+                        <!-- Player de Áudio -->
+                        <audio id="our-song" preload="metadata">
+                            <source src="musicas/SpotiDown.App - Lisboa - ANAVITÓRIA.mp3" type="audio/mpeg">
+                            Seu navegador não suporta o elemento de áudio.
+                        </audio>
+
+                        <!-- Controles Customizados -->
+                        <div class="flex justify-center items-center space-x-6 mb-4">
+                            <button class="text-gray-600 hover:text-primary text-2xl" id="backward-btn">
+                                <i class="fas fa-step-backward"></i>
+                            </button>
+                            <button
+                                class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center text-xl hover:bg-secondary transition-all duration-300 transform hover:scale-110"
+                                id="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="text-gray-600 hover:text-primary text-2xl" id="forward-btn">
+                                <i class="fas fa-step-forward"></i>
+                            </button>
+                        </div>
+
+                        <!-- Barra de Progresso -->
+                        <div class="mt-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                <span id="current-time">0:00</span>
+                                <span id="duration">0:00</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="progress-bar" class="bg-primary h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            // Esperar o DOM carregar completamente
+            document.addEventListener('DOMContentLoaded', function () {
+                // Elementos do player
+                const audioPlayer = document.getElementById('our-song');
+                const playBtn = document.getElementById('play-btn');
+                const progressBar = document.getElementById('progress-bar');
+                const currentTimeEl = document.getElementById('current-time');
+                const durationEl = document.getElementById('duration');
+                const backwardBtn = document.getElementById('backward-btn');
+                const forwardBtn = document.getElementById('forward-btn');
+
+                // Configurações iniciais
+                if (audioPlayer) {
+                    audioPlayer.volume = 0.7; // Volume em 70%
+                }
+
+                // Função para tocar/pausar
+                function togglePlay() {
+                    if (audioPlayer.paused) {
+                        audioPlayer.play();
+                        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                        playBtn.classList.add('playing');
+                    } else {
+                        audioPlayer.pause();
+                        playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                        playBtn.classList.remove('playing');
+                    }
+                }
+
+                // Atualizar barra de progresso
+                function updateProgress() {
+                    if (audioPlayer.duration) {
+                        const progressPercent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+                        progressBar.style.width = `${progressPercent}%`;
+
+                        // Atualizar tempos
+                        currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+                    }
+                }
+
+                // Formatar tempo (minutos:segundos)
+                function formatTime(seconds) {
+                    const min = Math.floor(seconds / 60);
+                    const sec = Math.floor(seconds % 60);
+                    return `${min}:${sec.toString().padStart(2, '0')}`;
+                }
+
+                // Avançar/Retroceder
+                function seekForward() {
+                    audioPlayer.currentTime += 10; // Avança 10 segundos
+                }
+
+                function seekBackward() {
+                    audioPlayer.currentTime -= 10; // Retrocede 10 segundos
+                }
+
+                // Quando a música terminar
+                function handleSongEnd() {
+                    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    playBtn.classList.remove('playing');
+                    progressBar.style.width = '0%';
+                    currentTimeEl.textContent = '0:00';
+                }
+
+                // Carregar dados da música quando estiver pronta
+                function updateDuration() {
+                    if (audioPlayer.duration) {
+                        durationEl.textContent = formatTime(audioPlayer.duration);
+                    }
+                }
+
+                // Adicionar event listeners
+                if (audioPlayer && playBtn) {
+                    playBtn.addEventListener('click', togglePlay);
+                    backwardBtn.addEventListener('click', seekBackward);
+                    forwardBtn.addEventListener('click', seekForward);
+
+                    audioPlayer.addEventListener('timeupdate', updateProgress);
+                    audioPlayer.addEventListener('ended', handleSongEnd);
+                    audioPlayer.addEventListener('loadedmetadata', updateDuration);
+                }
+
+                // Video box click handler para a galeria
+                document.querySelector('.video-box').addEventListener('click', function () {
+                    alert('Aqui você pode inserir seu vídeo especial!\nSubstitua esta box pela tag <video> com seu vídeo de verdade.');
+                });
+            });
+        </script>
+        <!-- Final Message -->
+        <section class="py-20 px-4 bg-primary text-white text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/20 z-0"></div>
+            <div class="relative z-10 container mx-auto max-w-3xl">
+                <h2 class="text-4xl font-serif font-bold mb-6">Você é o amor da minha vida</h2>
+                <p class="text-xl mb-8">Cada dia ao seu lado é uma bênção que agradeço. Este site é apenas um pequeno
+                    reflexo de tudo o que sinto por você.</p>
+                <div class="heartbeat text-6xl cursor-pointer" onclick="celebrate()">❤️</div>
+                <button
+                    class="mt-8 bg-white text-primary font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105"
+                    onclick="showSurprise()">
+                    Clique para uma surpresa <i class="fas fa-gift ml-2"></i>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white py-8 px-4 relative z-10">
+        <div class="container mx-auto text-center">
+            <p class="mb-4">Feito com ❤️ especialmente para você</p>
+            <p class="text-sm opacity-75">© <span id="current-year"></span> Nosso Amor - Todos os direitos reservados
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal for Full Letters -->
+    <div id="letterModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[80vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-serif font-bold" id="modalTitle">Carta de Amor</h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="modalContent" class="text-gray-700">
+                <!-- Content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Current year for footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Set important dates
+        const importantDates = {
+            togetherSince: new Date('2025-08-23'),
+            firstKiss: new Date('2025-09-19'),
+            sheSaidILoveYou: new Date('2025-10-07'),
+            iSaidILoveYou: new Date('2025-10-02'),
+            firstRealKiss: new Date('2025-11-10')
+        };
+
+        // Update counters
+        function updateCounters() {
+            const now = new Date();
+
+            // Days together
+            const diffTogether = now - importantDates.togetherSince;
+            const daysTogether = Math.floor(diffTogether / (1000 * 60 * 60 * 24));
+            document.getElementById('days-together').textContent = daysTogether;
+
+            // Days since first kiss
+            const diffFirstKiss = now - importantDates.firstKiss;
+            const daysFirstKiss = Math.floor(diffFirstKiss / (1000 * 60 * 60 * 24));
+            document.getElementById('days-first-kiss').textContent = daysFirstKiss;
+
+            // Days since I love you (using the earliest date)
+            const earliestILoveYou = importantDates.iSaidILoveYou < importantDates.sheSaidILoveYou ?
+                importantDates.iSaidILoveYou : importantDates.sheSaidILoveYou;
+            const diffILoveYou = now - earliestILoveYou;
+            const daysILoveYou = Math.floor(diffILoveYou / (1000 * 60 * 60 * 24));
+            document.getElementById('days-i-love-you').textContent = daysILoveYou;
+
+            // Days since first real kiss
+            const diffFirstRealKiss = now - importantDates.firstRealKiss;
+            const daysFirstRealKiss = Math.floor(diffFirstRealKiss / (1000 * 60 * 60 * 24));
+            document.getElementById('days-first-kiss-real').textContent = daysFirstRealKiss;
+
+            // Calculate love metrics
+            const totalSeconds = Math.floor(diffTogether / 1000);
+            const totalMinutes = Math.floor(totalSeconds / 60);
+            const totalHours = Math.floor(totalMinutes / 60);
+
+            // Average heartbeats (assuming 70 bpm)
+            const totalHeartbeats = Math.floor(totalMinutes * 70);
+
+            document.getElementById('total-seconds').textContent = totalSeconds.toLocaleString();
+            document.getElementById('total-minutes').textContent = totalMinutes.toLocaleString();
+            document.getElementById('total-hours').textContent = totalHours.toLocaleString();
+            document.getElementById('total-heartbeats').textContent = totalHeartbeats.toLocaleString();
+        }
+
+        // Initialize counters
+        updateCounters();
+        setInterval(updateCounters, 1000); // Update every second
+
+        // Celebration function
+        function celebrate() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff6b81', '#ff8d8d', '#ffd700']
+            });
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Full letters content
+        const fullLetters = [
+            {
+                title: "Para você, meu amor",
+                content: `
+                    <p>Desde o momento em que te conheci, meu coração soube que havia encontrado algo especial. Cada dia ao seu lado é um presente que eu guardo com carinho.</p>
+                    <p class="mt-4">Lembro-me de cada detalhe do nosso primeiro encontro, do seu sorriso tímido, da maneira como seus olhos brilhavam quando falava sobre suas paixões. Naquele momento, eu sabia que queria fazer parte da sua vida.</p>
+                    <p class="mt-4">Você transformou minha vida de uma maneira que eu nunca imaginei ser possível. Com você, até os dias mais comuns se tornam extraordinários. Seu amor me inspira a ser uma pessoa melhor a cada dia.</p>
+                    <p class="mt-4 font-script text-xl text-primary text-center">Com todo meu amor, para sempre.</p>
+                `
+            },
+            {
+                title: "O que sinto por você",
+                content: `
+                    <p>Seu sorriso ilumina meus dias, sua voz acalma minha alma e seu amor preenche cada espaço do meu coração. Não consigo imaginar minha vida sem você.</p>
+                    <p class="mt-4">Há momentos em que me pego pensando em como era minha vida antes de você, e percebo que estava apenas existindo, não vivendo de verdade. Você trouxe cores para meu mundo cinza, música para meu silêncio e significado para minha existência.</p>
+                    <p class="mt-4">Amo a maneira como você me entende sem que eu precise dizer uma palavra, como seu abraço consegue curar qualquer dor, e como seu amor me faz sentir que posso conquistar o mundo.</p>
+                    <p class="mt-4 font-script text-xl text-primary text-center">Você é meu tudo.</p>
+                `
+            },
+            {
+                title: "Promessa",
+                content: `
+                    <p>Prometo estar ao seu lado nos bons e maus momentos, celebrar cada vitória, superar cada desafio e amar você mais a cada dia que passar.</p>
+                    <p class="mt-4">Prometo ser seu porto seguro quando as tempestades chegarem, sua maior torcida quando você alcançar seus sonhos, e seu melhor amigo em todos os momentos.</p>
+                    <p class="mt-4">Prometo lembrar todos os dias o quanto você é especial para mim, e nunca deixar que a rotina apague a magia do nosso amor.</p>
+                    <p class="mt-4">Prometo crescer com você, aprender com você, e construir uma vida linda ao seu lado.</p>
+                    <p class="mt-4 font-script text-xl text-primary text-center">Para sempre seu.</p>
+                `
+            }
+        ];
+
+        // Show full letter in modal
+        function showFullLetter(index) {
+            const modal = document.getElementById('letterModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+
+            title.textContent = fullLetters[index].title;
+            content.innerHTML = fullLetters[index].content;
+
+            modal.classList.remove('hidden');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('letterModal').classList.add('hidden');
+        }
+
+        // Surprise function
+        function showSurprise() {
+            celebrate();
+
+            // Create floating hearts
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 5,
+                        angle: Math.random() * 360,
+                        spread: 70,
+                        origin: { x: Math.random(), y: Math.random() },
+                        colors: ['#ff6b81', '#ff8d8d', '#ffd700']
+                    });
+                }, i * 100);
+            }
+
+            // Show surprise message
+            setTimeout(() => {
+                alert("Eu te amo mais do que palavras podem expressar! ❤️");
+            }, 1500);
+        }
+    </script>
+</body>
+
+</html>
